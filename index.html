@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giovana — Rumo à UEG Direito</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1b2a;
+    --navy-mid: #1b2e45;
+    --navy-light: #243b55;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-pale: #f5e9c8;
+    --cream: #faf7f0;
+    --white: #ffffff;
+    --gray-100: #f4f1ea;
+    --gray-200: #e8e2d4;
+    --gray-400: #9a9080;
+    --gray-600: #5c5448;
+    --text: #1a1714;
+    --ling: #1a4a6e;
+    --ling-light: #e8f0f8;
+    --hum: #2d5a27;
+    --hum-light: #e8f2e8;
+    --mat: #5a1a6e;
+    --mat-light: #f2e8f8;
+    --nat: #8b3a1a;
+    --nat-light: #f8ede8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--navy);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 59px,
+      rgba(201,168,76,0.06) 60px
+    );
+  }
+  .header-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 48px 32px 40px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .header-left {}
+  .header-eyebrow {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .header-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 54px);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.1;
+  }
+  .header-title span {
+    color: var(--gold);
+    font-style: italic;
+  }
+  .header-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(255,255,255,0.6);
+    margin-top: 8px;
+  }
+  .header-badge {
+    background: var(--gold);
+    color: var(--navy);
+    border-radius: 4px;
+    padding: 16px 24px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .badge-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 900;
+    line-height: 1;
+  }
+  .badge-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* PROGRESS BAR GLOBAL */
+  .progress-section {
+    background: var(--navy-mid);
+    padding: 24px 32px;
+    border-bottom: 2px solid var(--gold);
+  }
+  .progress-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .progress-label span:first-child {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+  }
+  .progress-pct {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--gold);
+    transition: all 0.5s;
+  }
+  .progress-bar-bg {
+    background: rgba(255,255,255,0.1);
+    border-radius: 2px;
+    height: 8px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    border-radius: 2px;
+    transition: width 0.6s cubic-bezier(0.4,0,0.2,1);
+    width: 0%;
+  }
+  .progress-stats {
+    display: flex;
+    gap: 24px;
+    margin-top: 12px;
+  }
+  .progress-stat {
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    font-weight: 500;
+  }
+  .progress-stat strong {
+    color: rgba(255,255,255,0.8);
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+  }
+
+  /* LEGEND */
+  .legend-bar {
+    background: var(--white);
+    border-bottom: 1px solid var(--gray-200);
+    padding: 14px 32px;
+  }
+  .legend-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .legend-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    margin-right: 4px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--gray-600);
+  }
+  .legend-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+  }
+  .dot-ling { background: var(--ling); }
+  .dot-hum { background: var(--hum); }
+  .dot-mat { background: var(--mat); }
+  .dot-nat { background: var(--nat); }
+
+  /* MAIN */
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 32px 80px;
+  }
+
+  /* BLOCO */
+  .bloco {
+    margin-bottom: 48px;
+  }
+  .bloco-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--gray-200);
+  }
+  .bloco-num {
+    background: var(--navy);
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 4px 10px;
+    border-radius: 2px;
+    text-transform: uppercase;
+  }
+  .bloco-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .bloco-progress-wrap {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .bloco-pct {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--navy);
+    min-width: 36px;
+    text-align: right;
+  }
+  .bloco-bar-bg {
+    width: 120px;
+    height: 4px;
+    background: var(--gray-200);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .bloco-bar-fill {
+    height: 100%;
+    background: var(--gold);
+    width: 0%;
+    transition: width 0.5s;
+    border-radius: 2px;
+  }
+
+  /* WEEK CARD */
+  .week-card {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 6px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .week-card:hover {
+    box-shadow: 0 4px 20px rgba(13,27,42,0.08);
+  }
+  .week-header {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    cursor: pointer;
+    padding: 0;
+    user-select: none;
+  }
+  .week-num-tag {
+    background: var(--navy);
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 900;
+    width: 64px;
+    min-height: 56px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+  .week-num-tag small {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(201,168,76,0.6);
+    margin-top: 2px;
+  }
+  .week-summary {
+    flex: 1;
+    padding: 12px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .week-pill {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .pill-ling { background: var(--ling-light); color: var(--ling); }
+  .pill-hum { background: var(--hum-light); color: var(--hum); }
+  .pill-mat { background: var(--mat-light); color: var(--mat); }
+  .pill-nat { background: var(--nat-light); color: var(--nat); }
+  .week-meta {
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+  .week-progress-mini {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .week-bar-bg {
+    width: 60px; height: 3px;
+    background: var(--gray-200);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .week-bar-fill {
+    height: 100%;
+    background: var(--gold);
+    width: 0%;
+    transition: width 0.4s;
+  }
+  .week-bar-pct {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--gray-400);
+    min-width: 28px;
+  }
+  .chevron {
+    color: var(--gray-400);
+    font-size: 14px;
+    transition: transform 0.3s;
+    margin-right: 12px;
+    flex-shrink: 0;
+  }
+  .week-card.open .chevron { transform: rotate(180deg); }
+
+  /* WEEK BODY */
+  .week-body {
+    display: none;
+    border-top: 1px solid var(--gray-100);
+    padding: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+  .week-card.open .week-body {
+    display: grid;
+  }
+
+  /* SUBJECT COLUMN */
+  .subject-col {
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .subject-header {
+    padding: 8px 12px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .subject-header.ling { background: var(--ling); color: #fff; }
+  .subject-header.hum { background: var(--hum); color: #fff; }
+  .subject-header.mat { background: var(--mat); color: #fff; }
+  .subject-header.nat { background: var(--nat); color: #fff; }
+  .subject-header .peso {
+    font-size: 9px;
+    font-weight: 500;
+    opacity: 0.75;
+    font-style: italic;
+  }
+  .subject-body {
+    background: var(--gray-100);
+    padding: 10px 12px;
+  }
+  /* ITEMS */
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 5px 0;
+    border-bottom: 1px solid var(--gray-200);
+    cursor: pointer;
+  }
+  .check-item:last-child { border-bottom: none; }
+  .check-item input[type=checkbox] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 15px; height: 15px;
+    min-width: 15px;
+    border: 2px solid var(--gray-400);
+    border-radius: 2px;
+    cursor: pointer;
+    margin-top: 2px;
+    transition: all 0.2s;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .subject-col.ling .check-item input:checked { background: var(--ling); border-color: var(--ling); }
+  .subject-col.hum .check-item input:checked { background: var(--hum); border-color: var(--hum); }
+  .subject-col.mat .check-item input:checked { background: var(--mat); border-color: var(--mat); }
+  .subject-col.nat .check-item input:checked { background: var(--nat); border-color: var(--nat); }
+  .check-item input:checked::after {
+    content: '✓';
+    position: absolute;
+    top: -2px; left: 1px;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .check-item label {
+    font-size: 12px;
+    color: var(--gray-600);
+    cursor: pointer;
+    line-height: 1.4;
+    flex: 1;
+    transition: all 0.2s;
+  }
+  .check-item input:checked + label {
+    text-decoration: line-through;
+    color: var(--gray-400);
+  }
+  .yt-link {
+    color: inherit;
+    opacity: 0.4;
+    font-size: 13px;
+    text-decoration: none;
+    flex-shrink: 0;
+    transition: opacity 0.2s;
+    margin-top: 2px;
+  }
+  .yt-link:hover { opacity: 1; }
+
+  /* CONFETTI / CELEBRATION */
+  #celebration {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(13,27,42,0.85);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+  }
+  #celebration.show { display: flex; }
+  .celebration-box {
+    background: var(--white);
+    border-radius: 8px;
+    padding: 48px 56px;
+    max-width: 480px;
+  }
+  .celebration-emoji { font-size: 56px; margin-bottom: 16px; }
+  .celebration-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .celebration-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-style: italic;
+    color: var(--gray-400);
+    margin-bottom: 24px;
+  }
+  .celebration-btn {
+    background: var(--navy);
+    color: var(--gold);
+    border: none;
+    padding: 14px 32px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .celebration-btn:hover { background: var(--navy-light); }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.3);
+    text-align: center;
+    padding: 24px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  footer span { color: var(--gold); }
+
+  @media (max-width: 640px) {
+    .header-inner { flex-direction: column; align-items: flex-start; }
+    .header-badge { align-self: flex-start; }
+    main { padding: 20px 16px 60px; }
+    .legend-bar { padding: 12px 16px; }
+    .progress-section { padding: 20px 16px; }
+    .week-body { grid-template-columns: 1fr; padding: 14px; }
+    .bloco-progress-wrap { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-left">
+      <div class="header-eyebrow">Plano de Estudos · Vestibular UEG 2026 · Vamos fazer historia, ass: Alvaro seu instrutor </div>
+      <h1 class="header-title">Giovana baby<br><span>Rumo a Morrinhos</span></h1>
+      <p class="header-subtitle">24 semanas · 4 disciplinas · 1 objetivo</p>
+    </div>
+    <div class="header-badge">
+      <div class="badge-num">24</div>
+      <div class="badge-label">Semanas</div>
+    </div>
+  </div>
+</header>
+
+<div class="progress-section">
+  <div class="progress-inner">
+    <div class="progress-label">
+      <span>Progresso Geral</span>
+      <span class="progress-pct" id="globalPct">0%</span>
+    </div>
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="globalBar"></div>
+    </div>
+    <div class="progress-stats">
+      <div class="progress-stat"><strong id="doneCount">0</strong> / <strong id="totalCount">0</strong> tópicos concluídos</div>
+      <div class="progress-stat">UEG Direito · </div>
+    </div>
+  </div>
+</div>
+
+<div class="legend-bar">
+  <div class="legend-inner">
+    <span class="legend-label">Matérias:</span>
+    <div class="legend-item"><span class="legend-dot dot-ling"></span>Linguagens & Redação (Peso 4)</div>
+    <div class="legend-item"><span class="legend-dot dot-hum"></span>Ciências Humanas (Peso 3)</div>
+    <div class="legend-item"><span class="legend-dot dot-mat"></span>Matemática (Peso 2)</div>
+    <div class="legend-item"><span class="legend-dot dot-nat"></span>Ciências da Natureza (Peso 1)</div>
+  </div>
+</div>
+
+<main id="mainContent"></main>
+
+<div id="celebration">
+  <div class="celebration-box">
+    <div class="celebration-emoji">⚖️🎓</div>
+    <div class="celebration-title">Parabéns, Giovana baby!</div>
+    <div class="celebration-sub">Você concluiu todo o plano de estudos.<br> Direito na UEG te espera!</div>
+    <button class="celebration-btn" onclick="document.getElementById('celebration').classList.remove('show')">Continuar Revisando</button>
+  </div>
+</div>
+
+<footer>
+  <span>Giovana baby, amassa </span>
+</footer>
+
+<script>
+const SEMANAS = [
+  {
+    semana: 1, bloco: 1,
+    ling: { items: [
+      { t: "Funções da linguagem", yt: "https://www.youtube.com/results?search_query=funcoes+da+linguagem+vestibular" },
+      { t: "Teoria Literária", yt: "https://www.youtube.com/results?search_query=teoria+literaria+vestibular" },
+      { t: "Artigo de Opinião", yt: "https://www.youtube.com/results?search_query=artigo+de+opiniao+redacao+vestibular" }
+    ]},
+    hum: { items: [
+      { t: "Pré-História", yt: "https://www.youtube.com/results?search_query=pre+historia+vestibular" },
+      { t: "Cartografia", yt: "https://www.youtube.com/results?search_query=cartografia+vestibular+geografia" }
+    ]},
+    mat: { items: [
+      { t: "Teoria dos Conjuntos", yt: "https://www.youtube.com/results?search_query=teoria+dos+conjuntos+vestibular" }
+    ]},
+    nat: { items: [
+      { t: "Origem da vida", yt: "https://www.youtube.com/results?search_query=origem+da+vida+biologia+vestibular" },
+      { t: "Vetores (Física)", yt: "https://www.youtube.com/results?search_query=vetores+fisica+vestibular" },
+      { t: "Matéria (Química)", yt: "https://www.youtube.com/results?search_query=estados+da+materia+quimica+vestibular" }
+    ]}
+  },
+  {
+    semana: 2, bloco: 1,
+    ling: { items: [
+      { t: "Modalidades textuais", yt: "https://www.youtube.com/results?search_query=modalidades+textuais+vestibular" },
+      { t: "Quinhentismo e Barroco", yt: "https://www.youtube.com/results?search_query=quinhentismo+barroco+literatura+brasileira+vestibular" },
+      { t: "Artes figurativas", yt: "https://www.youtube.com/results?search_query=artes+figurativas+vestibular" }
+    ]},
+    hum: { items: [
+      { t: "Antiguidade Oriental", yt: "https://www.youtube.com/results?search_query=antiguidade+oriental+historia+vestibular" },
+      { t: "Recursos naturais (Geo)", yt: "https://www.youtube.com/results?search_query=recursos+naturais+geografia+vestibular" }
+    ]},
+    mat: { items: [
+      { t: "Conceito de Funções", yt: "https://www.youtube.com/results?search_query=conceito+funcoes+matematica+vestibular" }
+    ]},
+    nat: { items: [
+      { t: "Citologia", yt: "https://www.youtube.com/results?search_query=citologia+biologia+vestibular" },
+      { t: "Cinemática MRU/MRUV", yt: "https://www.youtube.com/results?search_query=cinematica+MRU+MRUV+fisica+vestibular" },
+      { t: "Modelos atômicos", yt: "https://www.youtube.com/results?search_query=modelos+atomicos+quimica+vestibular" }
+    ]}
+  },
+  {
+    semana: 3, bloco: 1,
+    ling: { items: [
+      { t: "Tipos de discurso", yt: "https://www.youtube.com/results?search_query=tipos+de+discurso+portugues+vestibular" },
+      { t: "Arcadismo", yt: "https://www.youtube.com/results?search_query=arcadismo+literatura+brasileira+vestibular" },
+      { t: "Redação – Artigo de Opinião", yt: "https://www.youtube.com/results?search_query=redacao+artigo+opiniao+vestibular" }
+    ]},
+    hum: { items: [
+      { t: "Antiguidade Clássica – Grécia", yt: "https://www.youtube.com/results?search_query=grecia+antiga+historia+vestibular" },
+      { t: "Matriz energética brasileira", yt: "https://www.youtube.com/results?search_query=matriz+energetica+brasileira+geografia+vestibular" }
+    ]},
+    mat: { items: [
+      { t: "Funções de 1º e 2º Graus", yt: "https://www.youtube.com/results?search_query=funcao+1+grau+2+grau+matematica+vestibular" }
+    ]},
+    nat: { items: [
+      { t: "Citologia celular", yt: "https://www.youtube.com/results?search_query=citologia+celular+biologia+vestibular" },
+      { t: "Lançamentos (Física)", yt: "https://www.youtube.com/results?search_query=lancamentos+fisica+vestibular" },
+      { t: "Tabela Periódica", yt: "https://www.youtube.com/results?search_query=tabela+periodica+quimica+vestibular" }
+    ]}
+  },
+  {
+    semana: 4, bloco: 1,
+    ling: { items: [
+      { t: "Relações lógicas nos textos", yt: "https://www.youtube.com/results?search_query=relacoes+logicas+textuais+portugues+vestibular" },
+      { t: "Romantismo brasileiro", yt: "https://www.youtube.com/results?search_query=romantismo+literatura+brasileira+vestibular" },
+      { t: "Funções da arte", yt: "https://www.youtube.com/results?search_query=funcoes+da+arte+vestibular" }
+    ]},
+    hum: { items: [
+      { t: "Antiguidade Clássica – Roma", yt: "https://www.youtube.com/results?search_query=roma+antiga+historia+vestibular" },
+      { t: "Demografia", yt: "https://www.youtube.com/results?search_query=demografia+geografia+vestibular" }
+    ]},
+    mat: { items: [
+      { t: "Sistemas lineares", yt: "https://www.youtube.com/results?search_query=sistemas+lineares+matematica+vestibular" }
+    ]},
+    nat: { items: [
+      { t: "Histologia animal", yt: "https://www.youtube.com/results?search_query=histologia+animal+biologia+vestibular" },
+      { t: "MCU (Física)", yt: "https://www.youtube.com/results?search_query=MCU+movimento+circular+uniforme+fisica+vestibular" },
+      { t: "Estequiometria", yt: "https://www.youtube.com/results?search_query=estequiometria+quimica+vestibular" }
+    ]}
+  },
+  {
+    semana: 5, bloco: 2,
+    ling: { items: [
+      { t: "Hierarquia de ideias", yt: "https://www.youtube.com/results?search_query=hierarquia+de+ideias+portugues+vestibular" },
+      { t: "Realismo e Parnasianismo", yt: "https://www.youtube.com/results?search_query=realismo+parnasianismo+literatura+vestibular" },
+      { t: "Redação – Crônica", yt: "https://www.youtube.com/results?search_query=cronica+redacao+vestibular" }
+    ]},
+    hum: { items: [
+      { t: "Idade Média feudal", yt: "https://www.youtube.com/results?search_query=idade+media+feudalismo+historia+vestibular" },
+      { t: "Biomas e Cerrado", yt: "https://www.youtube.com/results?search_query=biomas+cerrado+brasileiro+vestibular" }
+    ]},
+    mat: { items: [
+      { t: "Geometria Plana – ângulos e polígonos", yt: "https://www.youtube.com/results?search_query=geometria+plana+angulos+poligonos+vestibular" }
+    ]},
+    nat: { items: [
+      { t: "Fisiologia humana", yt: "https://www.youtube.com/results?search_query=fisiologia+humana+biologia+vestibular" },
+      { t: "Leis de Newton", yt: "https://www.youtube.com/results?search_query=leis+de+newton+fisica+vestibular" },
+      { t: "Gases (Química)", yt: "https://www.youtube.com/results?search_query=gases+quimica+lei+dos+gases+vestibular" }
+    ]}
+  },
+  {
+    semana: 6, bloco: 2,
+    ling: { items: [
+      { t: "Conotação e Denotação", yt: "https://www.youtube.com/results?search_query=conotacao+denotacao+portugues+vestibular" },
+      { t: "Simbolismo e Pré-Modernismo", yt: "https://www.youtube.com/results?search_query=simbolismo+pre+modernismo+literatura+vestibular" },
+      { t: "Mímesis na arte", yt: "https://www.youtube.com/results?search_query=mimesis+arte+filosofia+vestibular" }
+    ]},
+    hum: { items: [
+      { t: "Idade Média comercial", yt: "https://www.youtube.com/results?search_query=renascimento+comercial+idade+media+vestibular" },
+      { t: "Agronegócio e estrutura agrária", yt: "https://www.youtube.com/results?search_query=agronegocio+estrutura+agraria+brasil+vestibular" }
+    ]},
+    mat: { items: [
+      { t: "Geometria Plana – Áreas", yt: "https://www.youtube.com/results?search_query=geometria+plana+areas+figuras+vestibular" }
+    ]},
+    nat: { items: [
+      { t: "Fisiologia comparada", yt: "https://www.youtube.com/results?search_query=fisiologia+comparada+biologia+vestibular" },
+      { t: "Atrito (Física)", yt: "https://www.youtube.com/results?search_query=forca+de+atrito+fisica+vestibular" },
+      { t: "Funções Inorgânicas", yt: "https://www.youtube.com/results?search_query=funcoes+inorganicas+quimica+vestibular" }
+    ]}
+  },
+  {
+    semana: 7, bloco: 2,
+    ling: { items: [
+      { t: "Coesão textual", yt: "https://www.youtube.com/results?search_query=coesao+textual+portugues+vestibular" },
+      { t: "Modernismo – Semana de 22", yt: "https://www.youtube.com/results?search_query=modernismo+semana+de+22+literatura+vestibular" },
+      { t: "Prática de Crônica", yt: "https://www.youtube.com/results?search_query=cronica+pratica+redacao+vestibular" }
+    ]},
+    hum: { items: [
+      { t: "Capitalismo e absolutismo", yt: "https://www.youtube.com/results?search_query=capitalismo+absolutismo+historia+vestibular" },
+      { t: "Movimentos sociais", yt: "https://www.youtube.com/results?search_query=movimentos+sociais+brasil+historia+vestibular" }
+    ]},
+    mat: { items: [
+      { t: "Geometria Espacial básica", yt: "https://www.youtube.com/results?search_query=geometria+espacial+basica+vestibular" }
+    ]},
+    nat: { items: [
+      { t: "Embriologia", yt: "https://www.youtube.com/results?search_query=embriologia+biologia+vestibular" },
+      { t: "Trabalho e energia", yt: "https://www.youtube.com/results?search_query=trabalho+energia+fisica+vestibular" },
+      { t: "Sais e óxidos", yt: "https://www.youtube.com/results?search_query=sais+oxidos+quimica+vestibular" }
+    ]}
+  },
+  {
+    semana: 8, bloco: 2,
+    ling: { items: [
+      { t: "Implícitos e subentendidos", yt: "https://www.youtube.com/results?search_query=implicitos+subentendidos+linguagem+vestibular" },
+      { t: "Modernismo 2ª e 3ª gerações", yt: "https://www.youtube.com/results?search_query=modernismo+2+geracao+literatura+vestibular" },
+      { t: "Estética na arte", yt: "https://www.youtube.com/results?search_query=estetica+arte+vestibular" }
+    ]},
+    hum: { items: [
+      { t: "Renascimento e Reforma Protestante", yt: "https://www.youtube.com/results?search_query=renascimento+reforma+protestante+historia+vestibular" },
+      { t: "Urbanização brasileira", yt: "https://www.youtube.com/results?search_query=urbanizacao+brasileira+geografia+vestibular" }
+    ]},
+    mat: { items: [
+      { t: "Prismas e Pirâmides", yt: "https://www.youtube.com/results?search_query=prismas+piramides+geometria+vestibular" }
+    ]},
+    nat: { items: [
+      { t: "Histologia vegetal", yt: "https://www.youtube.com/results?search_query=histologia+vegetal+biologia+vestibular" },
+      { t: "Conservação de energia", yt: "https://www.youtube.com/results?search_query=conservacao+energia+fisica+vestibular" },
+      { t: "Reações químicas", yt: "https://www.youtube.com/results?search_query=reacoes+quimicas+quimica+vestibular" }
+    ]}
+  },
+  {
+    semana: 9, bloco: 3,
+    ling: { items: [
+      { t: "Semântica", yt: "https://www.youtube.com/results?search_query=semantica+portugues+vestibular" },
+      { t: "Literatura Contemporânea", yt: "https://www.youtube.com/results?search_query=literatura+contemporanea+brasileira+vestibular" },
+      { t: "Redação – Carta do Leitor", yt: "https://www.youtube.com/results?search_query=carta+do+leitor+redacao+vestibular" }
+    ]},
+    hum: { items: [
+      { t: "Expansão Marítima e Iluminismo", yt: "https://www.youtube.com/results?search_query=expansao+maritima+iluminismo+historia+vestibular" },
+      { t: "Geopolítica", yt: "https://www.youtube.com/results?search_query=geopolitica+geografia+vestibular" }
+    ]},
+    mat: { items: [
+      { t: "Cilindro, Cone e Esfera", yt: "https://www.youtube.com/results?search_query=cilindro+cone+esfera+geometria+vestibular" }
+    ]},
+    nat: { items: [
+      { t: "Genética molecular", yt: "https://www.youtube.com/results?search_query=genetica+molecular+biologia+vestibular" },
+      { t: "Leis de Kepler", yt: "https://www.youtube.com/results?search_query=leis+de+kepler+fisica+vestibular" },
+      { t: "Calorimetria", yt: "https://www.youtube.com/results?search_query=calorimetria+quimica+fisica+vestibular" }
+    ]}
+  },
+  {
+    semana: 10, bloco: 3,
+    ling: { items: [
+      { t: "Morfossintaxe", yt: "https://www.youtube.com/results?search_query=morfossintaxe+portugues+vestibular" },
+      { t: "Estrutura do parágrafo", yt: "https://www.youtube.com/results?search_query=estrutura+do+paragrafo+redacao+vestibular" },
+      { t: "Arte medieval e renascentista", yt: "https://www.youtube.com/results?search_query=arte+medieval+renascentista+vestibular" }
+    ]},
+    hum: { items: [
+      { t: "Revolução Francesa", yt: "https://www.youtube.com/results?search_query=revolucao+francesa+historia+vestibular" },
+      { t: "Blocos econômicos", yt: "https://www.youtube.com/results?search_query=blocos+economicos+geografia+vestibular" }
+    ]},
+    mat: { items: [
+      { t: "Trigonometria no Triângulo Retângulo", yt: "https://www.youtube.com/results?search_query=trigonometria+triangulo+retangulo+vestibular" }
+    ]},
+    nat: { items: [
+      { t: "Leis de Mendel", yt: "https://www.youtube.com/results?search_query=leis+de+mendel+genetica+biologia+vestibular" },
+      { t: "Estática (Física)", yt: "https://www.youtube.com/results?search_query=estatica+fisica+torque+vestibular" },
+      { t: "Calorimetria II", yt: "https://www.youtube.com/results?search_query=calorimetria+quimica+calor+especifico+vestibular" }
+    ]}
+  },
+  {
+    semana: 11, bloco: 3,
+    ling: { items: [
+      { t: "Variabilidade linguística", yt: "https://www.youtube.com/results?search_query=variabilidade+linguistica+portugues+vestibular" },
+      { t: "Figuras de linguagem", yt: "https://www.youtube.com/results?search_query=figuras+de+linguagem+vestibular" },
+      { t: "Carta do Leitor – prática", yt: "https://www.youtube.com/results?search_query=carta+do+leitor+redacao+pratica+vestibular" }
+    ]},
+    hum: { items: [
+      { t: "Revolução Industrial", yt: "https://www.youtube.com/results?search_query=revolucao+industrial+historia+vestibular" },
+      { t: "Globalização", yt: "https://www.youtube.com/results?search_query=globalizacao+geografia+vestibular" }
+    ]},
+    mat: { items: [
+      { t: "Funções Trigonométricas", yt: "https://www.youtube.com/results?search_query=funcoes+trigonometricas+vestibular" }
+    ]},
+    nat: { items: [
+      { t: "Linkage genético", yt: "https://www.youtube.com/results?search_query=linkage+genetica+biologia+vestibular" },
+      { t: "Hidrostática", yt: "https://www.youtube.com/results?search_query=hidrostatica+fisica+vestibular" },
+      { t: "Cinética química", yt: "https://www.youtube.com/results?search_query=cinetica+quimica+vestibular" }
+    ]}
+  },
+  {
+    semana: 12, bloco: 3,
+    ling: { items: [
+      { t: "Pontuação e regência", yt: "https://www.youtube.com/results?search_query=pontuacao+regencia+verbal+nominal+vestibular" },
+      { t: "Intertextualidade", yt: "https://www.youtube.com/results?search_query=intertextualidade+literatura+vestibular" },
+      { t: "Barroco e Neoclássico nas artes", yt: "https://www.youtube.com/results?search_query=barroco+neoclassico+arte+vestibular" }
+    ]},
+    hum: { items: [
+      { t: "Unificações europeias", yt: "https://www.youtube.com/results?search_query=unificacoes+italiana+alema+historia+vestibular" },
+      { t: "Divisões regionais do Brasil", yt: "https://www.youtube.com/results?search_query=divisoes+regionais+brasil+geografia+vestibular" }
+    ]},
+    mat: { items: [
+      { t: "Lei dos Senos e Cossenos", yt: "https://www.youtube.com/results?search_query=lei+dos+senos+cossenos+vestibular" }
+    ]},
+    nat: { items: [
+      { t: "Biotecnologia", yt: "https://www.youtube.com/results?search_query=biotecnologia+biologia+vestibular" },
+      { t: "Hidrodinâmica", yt: "https://www.youtube.com/results?search_query=hidrodinamica+fisica+vestibular" },
+      { t: "Equilíbrio Kc (Química)", yt: "https://www.youtube.com/results?search_query=equilibrio+quimico+kc+vestibular" }
+    ]}
+  },
+  {
+    semana: 13, bloco: 4,
+    ling: { items: [
+      { t: "Conectivos textuais", yt: "https://www.youtube.com/results?search_query=conectivos+textuais+redacao+vestibular" },
+      { t: "Crônicas literárias", yt: "https://www.youtube.com/results?search_query=cronica+literaria+literatura+vestibular" },
+      { t: "Redação – Hibridismo de Gêneros", yt: "https://www.youtube.com/results?search_query=hibridismo+generos+textuais+redacao+vestibular" }
+    ]},
+    hum: { items: [
+      { t: "Imperialismo e 1ª Guerra Mundial", yt: "https://www.youtube.com/results?search_query=imperialismo+primeira+guerra+mundial+historia+vestibular" },
+      { t: "Indústria brasileira", yt: "https://www.youtube.com/results?search_query=industrializacao+brasileira+geografia+vestibular" }
+    ]},
+    mat: { items: [
+      { t: "Funções Exponenciais e Logarítmicas", yt: "https://www.youtube.com/results?search_query=funcoes+exponenciais+logaritmicas+vestibular" }
+    ]},
+    nat: { items: [
+      { t: "Microbiologia – vírus e bactérias", yt: "https://www.youtube.com/results?search_query=microbiologia+virus+bacterias+biologia+vestibular" },
+      { t: "Óptica geométrica", yt: "https://www.youtube.com/results?search_query=optica+geometrica+fisica+vestibular" },
+      { t: "Soluções (Química)", yt: "https://www.youtube.com/results?search_query=solucoes+quimica+concentracao+vestibular" }
+    ]}
+  },
+  {
+    semana: 14, bloco: 4,
+    ling: { items: [
+      { t: "Leitura comparativa de textos", yt: "https://www.youtube.com/results?search_query=leitura+comparativa+textos+vestibular" },
+      { t: "Marcas de oralidade", yt: "https://www.youtube.com/results?search_query=marcas+de+oralidade+portugues+vestibular" },
+      { t: "Romantismo e Impressionismo nas artes", yt: "https://www.youtube.com/results?search_query=romantismo+impressionismo+arte+vestibular" }
+    ]},
+    hum: { items: [
+      { t: "Revolução Russa e Crise de 29", yt: "https://www.youtube.com/results?search_query=revolucao+russa+crise+1929+historia+vestibular" },
+      { t: "Território do Brasil", yt: "https://www.youtube.com/results?search_query=territorio+brasileiro+formacao+historia+vestibular" }
+    ]},
+    mat: { items: [
+      { t: "Progressão Aritmética (PA)", yt: "https://www.youtube.com/results?search_query=progressao+aritmetica+PA+vestibular" }
+    ]},
+    nat: { items: [
+      { t: "Fisiologia vegetal", yt: "https://www.youtube.com/results?search_query=fisiologia+vegetal+biologia+vestibular" },
+      { t: "Óptica da visão humana", yt: "https://www.youtube.com/results?search_query=optica+visao+humana+lentes+fisica+vestibular" },
+      { t: "Titulação (Volumetria)", yt: "https://www.youtube.com/results?search_query=titulacao+volumetria+quimica+vestibular" }
+    ]}
+  },
+  {
+    semana: 15, bloco: 4,
+    ling: { items: [
+      { t: "Concordância nominal e verbal", yt: "https://www.youtube.com/results?search_query=concordancia+nominal+verbal+portugues+vestibular" },
+      { t: "Estruturação de parágrafos", yt: "https://www.youtube.com/results?search_query=estruturacao+paragrafos+redacao+vestibular" },
+      { t: "Prática de Redação geral", yt: "https://www.youtube.com/results?search_query=pratica+redacao+vestibular+UEG" }
+    ]},
+    hum: { items: [
+      { t: "Segunda Guerra Mundial", yt: "https://www.youtube.com/results?search_query=segunda+guerra+mundial+historia+vestibular" },
+      { t: "Urbanização em Goiás", yt: "https://www.youtube.com/results?search_query=urbanizacao+goias+historia+vestibular" }
+    ]},
+    mat: { items: [
+      { t: "Progressão Geométrica (PG)", yt: "https://www.youtube.com/results?search_query=progressao+geometrica+PG+vestibular" }
+    ]},
+    nat: { items: [
+      { t: "Zoologia de invertebrados", yt: "https://www.youtube.com/results?search_query=zoologia+invertebrados+biologia+vestibular" },
+      { t: "Termodinâmica", yt: "https://www.youtube.com/results?search_query=termodinamica+fisica+vestibular" },
+      { t: "Propriedades coligativas", yt: "https://www.youtube.com/results?search_query=propriedades+coligativas+quimica+vestibular" }
+    ]}
+  },
+  {
+    semana: 16, bloco: 4,
+    ling: { items: [
+      { t: "Coesão referencial", yt: "https://www.youtube.com/results?search_query=coesao+referencial+textual+vestibular" },
+      { t: "Figuras de sintaxe", yt: "https://www.youtube.com/results?search_query=figuras+de+sintaxe+portugues+vestibular" },
+      { t: "Fotografia e Cinema como arte", yt: "https://www.youtube.com/results?search_query=fotografia+cinema+arte+vestibular" }
+    ]},
+    hum: { items: [
+      { t: "Guerra Fria e Descolonização", yt: "https://www.youtube.com/results?search_query=guerra+fria+descolonizacao+africa+asia+historia+vestibular" },
+      { t: "Agronegócio em Goiás", yt: "https://www.youtube.com/results?search_query=agronegocio+goias+vestibular" }
+    ]},
+    mat: { items: [
+      { t: "Juros e Porcentagem", yt: "https://www.youtube.com/results?search_query=juros+porcentagem+matematica+vestibular" }
+    ]},
+    nat: { items: [
+      { t: "Zoologia de vertebrados", yt: "https://www.youtube.com/results?search_query=zoologia+vertebrados+biologia+vestibular" },
+      { t: "Lei de Coulomb", yt: "https://www.youtube.com/results?search_query=lei+de+coulomb+eletrostatica+fisica+vestibular" },
+      { t: "pH e pOH", yt: "https://www.youtube.com/results?search_query=pH+pOH+quimica+acidos+bases+vestibular" }
+    ]}
+  },
+  {
+    semana: 17, bloco: 5,
+    ling: { items: [
+      { t: "Coesão sequencial", yt: "https://www.youtube.com/results?search_query=coesao+sequencial+textual+vestibular" },
+      { t: "Prosa contemporânea", yt: "https://www.youtube.com/results?search_query=prosa+contemporanea+literatura+brasileira+vestibular" },
+      { t: "Redação – Meio Ambiente", yt: "https://www.youtube.com/results?search_query=redacao+meio+ambiente+vestibular" }
+    ]},
+    hum: { items: [
+      { t: "Goiás colonial – Ouro e Estrada de Ferro", yt: "https://www.youtube.com/results?search_query=historia+goias+colonial+ouro+estrada+ferro+vestibular" },
+      { t: "Marx e o materialismo histórico", yt: "https://www.youtube.com/results?search_query=marx+materialismo+historico+filosofia+vestibular" }
+    ]},
+    mat: { items: [
+      { t: "Geometria Analítica – Ponto e Reta", yt: "https://www.youtube.com/results?search_query=geometria+analitica+ponto+reta+vestibular" }
+    ]},
+    nat: { items: [
+      { t: "Ecologia – Teias alimentares", yt: "https://www.youtube.com/results?search_query=ecologia+teias+alimentares+biologia+vestibular" },
+      { t: "Campo Elétrico", yt: "https://www.youtube.com/results?search_query=campo+eletrico+fisica+vestibular" },
+      { t: "Introdução à Química Orgânica", yt: "https://www.youtube.com/results?search_query=introducao+quimica+organica+vestibular" }
+    ]}
+  },
+  {
+    semana: 18, bloco: 5,
+    ling: { items: [
+      { t: "Poesia contemporânea", yt: "https://www.youtube.com/results?search_query=poesia+contemporanea+literatura+vestibular" },
+      { t: "Gêneros digitais", yt: "https://www.youtube.com/results?search_query=generos+digitais+textuais+vestibular" },
+      { t: "Modernismo nas artes visuais brasileiras", yt: "https://www.youtube.com/results?search_query=modernismo+artes+visuais+brasil+vestibular" }
+    ]},
+    hum: { items: [
+      { t: "Era Ludovico e construção de Goiânia", yt: "https://www.youtube.com/results?search_query=era+ludovico+construcao+goiania+historia+vestibular" },
+      { t: "Max Weber e a sociologia compreensiva", yt: "https://www.youtube.com/results?search_query=max+weber+sociologia+vestibular" }
+    ]},
+    mat: { items: [
+      { t: "Circunferência – Geometria Analítica", yt: "https://www.youtube.com/results?search_query=circunferencia+geometria+analitica+vestibular" }
+    ]},
+    nat: { items: [
+      { t: "Ecologia – Ciclos biogeoquímicos", yt: "https://www.youtube.com/results?search_query=ciclos+biogeoquimicos+ecologia+vestibular" },
+      { t: "Circuitos de corrente contínua", yt: "https://www.youtube.com/results?search_query=circuitos+corrente+continua+eletrica+fisica+vestibular" },
+      { t: "Álcoois e Aldeídos", yt: "https://www.youtube.com/results?search_query=alcoois+aldeidos+quimica+organica+vestibular" }
+    ]}
+  },
+  {
+    semana: 19, bloco: 5,
+    ling: { items: [
+      { t: "Concordância e Regência avançadas", yt: "https://www.youtube.com/results?search_query=concordancia+regencia+avancada+portugues+vestibular" },
+      { t: "Leitura crítica de textos", yt: "https://www.youtube.com/results?search_query=leitura+critica+interpretacao+vestibular" },
+      { t: "Redação livre – prática", yt: "https://www.youtube.com/results?search_query=redacao+dissertativa+argumentativa+pratica+vestibular" }
+    ]},
+    hum: { items: [
+      { t: "Construção de Brasília", yt: "https://www.youtube.com/results?search_query=construcao+brasilia+historia+vestibular" },
+      { t: "Émile Durkheim e o funcionalismo", yt: "https://www.youtube.com/results?search_query=durkheim+sociologia+funcionalismo+vestibular" }
+    ]},
+    mat: { items: [
+      { t: "Estatística – Médias, Mediana e Moda", yt: "https://www.youtube.com/results?search_query=estatistica+media+mediana+moda+vestibular" }
+    ]},
+    nat: { items: [
+      { t: "Ecologia – Sucessão ecológica", yt: "https://www.youtube.com/results?search_query=sucessao+ecologica+biologia+vestibular" },
+      { t: "Geradores elétricos", yt: "https://www.youtube.com/results?search_query=geradores+eletricos+fisica+vestibular" },
+      { t: "Ácidos Orgânicos", yt: "https://www.youtube.com/results?search_query=acidos+organicos+quimica+vestibular" }
+    ]}
+  },
+  {
+    semana: 20, bloco: 5,
+    ling: { items: [
+      { t: "Figuras de pensamento", yt: "https://www.youtube.com/results?search_query=figuras+de+pensamento+portugues+vestibular" },
+      { t: "Coordenação e subordinação", yt: "https://www.youtube.com/results?search_query=coordenacao+subordinacao+sintaxe+vestibular" },
+      { t: "Arte popular brasileira", yt: "https://www.youtube.com/results?search_query=arte+popular+brasileira+cultura+vestibular" }
+    ]},
+    hum: { items: [
+      { t: "Geografia física de Goiás – Cerrado", yt: "https://www.youtube.com/results?search_query=geografia+fisica+goias+cerrado+vestibular" },
+      { t: "Contratualistas (Locke, Rousseau, Hobbes)", yt: "https://www.youtube.com/results?search_query=contratualistas+locke+rousseau+hobbes+filosofia+vestibular" }
+    ]},
+    mat: { items: [
+      { t: "Estatística – Variância e Desvio Padrão", yt: "https://www.youtube.com/results?search_query=variancia+desvio+padrao+estatistica+vestibular" }
+    ]},
+    nat: { items: [
+      { t: "Parasitoses humanas", yt: "https://www.youtube.com/results?search_query=parasitoses+biologia+vestibular" },
+      { t: "Eletromagnetismo", yt: "https://www.youtube.com/results?search_query=eletromagnetismo+fisica+vestibular" },
+      { t: "Isomeria", yt: "https://www.youtube.com/results?search_query=isomeria+quimica+organica+vestibular" }
+    ]}
+  },
+  {
+    semana: 21, bloco: 6,
+    ling: { items: [
+      { t: "Correção de redação – critérios", yt: "https://www.youtube.com/results?search_query=correcao+redacao+criterios+vestibular" },
+      { t: "Revisão – Figuras de linguagem", yt: "https://www.youtube.com/results?search_query=revisao+figuras+linguagem+portugues+vestibular" }
+    ]},
+    hum: { items: [
+      { t: "Filosofia Contemporânea", yt: "https://www.youtube.com/results?search_query=filosofia+contemporanea+vestibular" },
+      { t: "República Velha e Era Vargas", yt: "https://www.youtube.com/results?search_query=republica+velha+era+vargas+historia+vestibular" }
+    ]},
+    mat: { items: [
+      { t: "Análise Combinatória", yt: "https://www.youtube.com/results?search_query=analise+combinatoria+matematica+vestibular" }
+    ]},
+    nat: { items: [
+      { t: "Evolução biológica", yt: "https://www.youtube.com/results?search_query=evolucao+biologica+biologia+vestibular" },
+      { t: "Fenômenos ondulatórios", yt: "https://www.youtube.com/results?search_query=fenomenos+ondulatorios+fisica+vestibular" },
+      { t: "Reações orgânicas", yt: "https://www.youtube.com/results?search_query=reacoes+organicas+quimica+vestibular" }
+    ]}
+  },
+  {
+    semana: 22, bloco: 6,
+    ling: { items: [
+      { t: "Simulado I – Resolução de provas anteriores UEG", yt: "https://www.youtube.com/results?search_query=prova+UEG+resolvida+linguagens+vestibular" }
+    ]},
+    hum: { items: [
+      { t: "Análise de erros em Humanas", yt: "https://www.youtube.com/results?search_query=revisao+historia+humanidades+vestibular+UEG" },
+      { t: "Ditadura e Redemocratização", yt: "https://www.youtube.com/results?search_query=ditadura+militar+redemocratizacao+brasil+vestibular" }
+    ]},
+    mat: { items: [
+      { t: "Probabilidade", yt: "https://www.youtube.com/results?search_query=probabilidade+matematica+vestibular" }
+    ]},
+    nat: { items: [
+      { t: "Evolução – especiação", yt: "https://www.youtube.com/results?search_query=especiacao+evolucao+biologia+vestibular" },
+      { t: "Acústica", yt: "https://www.youtube.com/results?search_query=acustica+ondas+sonoras+fisica+vestibular" },
+      { t: "Polímeros", yt: "https://www.youtube.com/results?search_query=polimeros+quimica+organica+vestibular" }
+    ]}
+  },
+  {
+    semana: 23, bloco: 6,
+    ling: { items: [
+      { t: "Simulado II – Resolução de provas anteriores UEG", yt: "https://www.youtube.com/results?search_query=prova+UEG+resolvida+vestibular" }
+    ]},
+    hum: { items: [
+      { t: "Análise de erros – revisão", yt: "https://www.youtube.com/results?search_query=revisao+geral+humanas+vestibular" },
+      { t: "Revisão de História de Goiás", yt: "https://www.youtube.com/results?search_query=historia+de+goias+revisao+vestibular+UEG" }
+    ]},
+    mat: { items: [
+      { t: "Cônicas (elipse, hipérbole, parábola)", yt: "https://www.youtube.com/results?search_query=conicas+elipse+hiperbole+parabola+vestibular" }
+    ]},
+    nat: { items: [
+      { t: "Mudanças climáticas", yt: "https://www.youtube.com/results?search_query=mudancas+climaticas+efeito+estufa+vestibular" },
+      { t: "Física Moderna", yt: "https://www.youtube.com/results?search_query=fisica+moderna+relatividade+quantica+vestibular" },
+      { t: "Eletroquímica", yt: "https://www.youtube.com/results?search_query=eletroquimica+pilhas+eletrolise+quimica+vestibular" }
+    ]}
+  },
+  {
+    semana: 24, bloco: 6,
+    ling: { items: [
+      { t: "Simulado III – Resolução de provas anteriores UEG", yt: "https://www.youtube.com/results?search_query=simulado+UEG+vestibular+direito" }
+    ]},
+    hum: { items: [
+      { t: "Análise final de erros", yt: "https://www.youtube.com/results?search_query=revisao+final+ciencias+humanas+vestibular" },
+      { t: "Repertórios de atualidades", yt: "https://www.youtube.com/results?search_query=atualidades+vestibular+2025+repertorio" }
+    ]},
+    mat: { items: [
+      { t: "Revisão de fórmulas gerais de Matemática", yt: "https://www.youtube.com/results?search_query=revisao+formulas+matematica+vestibular" }
+    ]},
+    nat: { items: [
+      { t: "Revisão de Ecologia", yt: "https://www.youtube.com/results?search_query=revisao+ecologia+biologia+vestibular" },
+      { t: "Revisão de reações orgânicas críticas", yt: "https://www.youtube.com/results?search_query=revisao+reacoes+organicas+quimica+vestibular" }
+    ]}
+  }
+];
+
+const BLOCOS = [
+  { n: 1, title: "Bloco I — Fundamentos", semanas: [1,2,3,4] },
+  { n: 2, title: "Bloco II — Expansão", semanas: [5,6,7,8] },
+  { n: 3, title: "Bloco III — Aprofundamento", semanas: [9,10,11,12] },
+  { n: 4, title: "Bloco IV — Consolidação", semanas: [13,14,15,16] },
+  { n: 5, title: "Bloco V — Integração", semanas: [17,18,19,20] },
+  { n: 6, title: "Bloco VI — Revisão e Simulados", semanas: [21,22,23,24] }
+];
+
+const SUBJ_INFO = {
+  ling: { label: "Linguagens & Redação", peso: "Peso 4", cls: "ling" },
+  hum:  { label: "Ciências Humanas", peso: "Peso 3", cls: "hum" },
+  mat:  { label: "Matemática", peso: "Peso 2", cls: "mat" },
+  nat:  { label: "Ciências da Natureza", peso: "Peso 1", cls: "nat" }
+};
+
+function getCheckId(semana, subj, idx) {
+  return `chk_s${semana}_${subj}_${idx}`;
+}
+
+function buildUI() {
+  const main = document.getElementById('mainContent');
+  main.innerHTML = '';
+
+  BLOCOS.forEach(bloco => {
+    const bDiv = document.createElement('div');
+    bDiv.className = 'bloco';
+    bDiv.dataset.bloco = bloco.n;
+
+    bDiv.innerHTML = `
+      <div class="bloco-header">
+        <span class="bloco-num">Bloco ${bloco.n}</span>
+        <span class="bloco-title">${bloco.title}</span>
+        <div class="bloco-progress-wrap">
+          <span class="bloco-pct" id="bloco-pct-${bloco.n}">0%</span>
+          <div class="bloco-bar-bg"><div class="bloco-bar-fill" id="bloco-bar-${bloco.n}"></div></div>
+        </div>
+      </div>
+    `;
+
+    bloco.semanas.forEach(sNum => {
+      const sd = SEMANAS.find(s => s.semana === sNum);
+      const card = document.createElement('div');
+      card.className = 'week-card';
+      card.id = `week-${sNum}`;
+
+      // Pills
+      const pills = ['ling','hum','mat','nat'].map(k => {
+        const first = sd[k]?.items?.[0]?.t || '';
+        const preview = first.length > 22 ? first.substring(0,22)+'…' : first;
+        return `<span class="week-pill pill-${k}">${SUBJ_INFO[k].label.split(' ')[0]}: ${preview}</span>`;
+      }).join('');
+
+      card.innerHTML = `
+        <div class="week-header" onclick="toggleWeek(${sNum})">
+          <div class="week-num-tag">${sNum}<small>sem.</small></div>
+          <div class="week-summary">${pills}</div>
+          <div class="week-meta">
+            <div class="week-progress-mini">
+              <div class="week-bar-bg"><div class="week-bar-fill" id="week-bar-${sNum}"></div></div>
+              <span class="week-bar-pct" id="week-pct-${sNum}">0%</span>
+            </div>
+          </div>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="week-body" id="week-body-${sNum}">
+          ${['ling','hum','mat','nat'].map(k => buildSubjectCol(sNum, k, sd[k])).join('')}
+        </div>
+      `;
+      bDiv.appendChild(card);
+    });
+    main.appendChild(bDiv);
+  });
+}
+
+function buildSubjectCol(sNum, key, data) {
+  if (!data || !data.items.length) return '';
+  const info = SUBJ_INFO[key];
+  const items = data.items.map((item, i) => {
+    const id = getCheckId(sNum, key, i);
+    return `
+      <div class="check-item">
+        <input type="checkbox" id="${id}" onchange="updateProgress()">
+        <label for="${id}">${item.t}</label>
+        <a class="yt-link" href="${item.yt}" target="_blank" title="Buscar aula no YouTube">▶</a>
+      </div>
+    `;
+  }).join('');
+
+  return `
+    <div class="subject-col ${key}">
+      <div class="subject-header ${key}">
+        <span>${info.label}</span>
+        <span class="peso">${info.peso}</span>
+      </div>
+      <div class="subject-body">${items}</div>
+    </div>
+  `;
+}
+
+function toggleWeek(sNum) {
+  const card = document.getElementById(`week-${sNum}`);
+  card.classList.toggle('open');
+}
+
+function updateProgress() {
+  saveState();
+  const all = document.querySelectorAll('input[type=checkbox]');
+  const done = document.querySelectorAll('input[type=checkbox]:checked');
+  const total = all.length;
+  const doneN = done.length;
+  const pct = total ? Math.round((doneN / total) * 100) : 0;
+
+  document.getElementById('globalBar').style.width = pct + '%';
+  document.getElementById('globalPct').textContent = pct + '%';
+  document.getElementById('doneCount').textContent = doneN;
+  document.getElementById('totalCount').textContent = total;
+
+  // Per bloco
+  BLOCOS.forEach(bloco => {
+    let bTotal = 0, bDone = 0;
+    bloco.semanas.forEach(sNum => {
+      const sd = SEMANAS.find(s => s.semana === sNum);
+      ['ling','hum','mat','nat'].forEach(k => {
+        (sd[k]?.items || []).forEach((_, i) => {
+          const cb = document.getElementById(getCheckId(sNum, k, i));
+          if (cb) { bTotal++; if (cb.checked) bDone++; }
+        });
+      });
+    });
+    const bPct = bTotal ? Math.round((bDone / bTotal) * 100) : 0;
+    const pctEl = document.getElementById(`bloco-pct-${bloco.n}`);
+    const barEl = document.getElementById(`bloco-bar-${bloco.n}`);
+    if (pctEl) pctEl.textContent = bPct + '%';
+    if (barEl) barEl.style.width = bPct + '%';
+  });
+
+  // Per week
+  SEMANAS.forEach(sd => {
+    let wTotal = 0, wDone = 0;
+    ['ling','hum','mat','nat'].forEach(k => {
+      (sd[k]?.items || []).forEach((_, i) => {
+        const cb = document.getElementById(getCheckId(sd.semana, k, i));
+        if (cb) { wTotal++; if (cb.checked) wDone++; }
+      });
+    });
+    const wPct = wTotal ? Math.round((wDone / wTotal) * 100) : 0;
+    const barEl = document.getElementById(`week-bar-${sd.semana}`);
+    const pctEl = document.getElementById(`week-pct-${sd.semana}`);
+    if (barEl) barEl.style.width = wPct + '%';
+    if (pctEl) pctEl.textContent = wPct + '%';
+  });
+
+  if (pct === 100) {
+    setTimeout(() => document.getElementById('celebration').classList.add('show'), 600);
+  }
+}
+
+function saveState() {
+  const state = {};
+  document.querySelectorAll('input[type=checkbox]').forEach(cb => {
+    state[cb.id] = cb.checked;
+  });
+  localStorage.setItem('giovana_ueg_progress', JSON.stringify(state));
+}
+
+function loadState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('giovana_ueg_progress') || '{}');
+    Object.keys(saved).forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.checked = saved[id];
+    });
+  } catch(e) {}
+}
+
+// Init
+buildUI();
+loadState();
+updateProgress();
+</script>
+</body>
+</html>
